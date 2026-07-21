@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>AR Space Gallery • สแกนแล้วดูโมเดล 3 มิติ</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<!-- model-viewer: web component ที่ทำ WebXR/Scene Viewer/Quick Look AR ให้อัตโนมัติ -->
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- แถบบนสุด: badge + ปุ่มสลับภาษา -->
+    <div class="eyebrow">
+      <div class="eyebrow-left">
+        <span class="dot"></span>
+        <span class="label">AR SPACE GALLERY · 6 MODELS</span>
+      </div>
+      <button id="langBtn">TH</button>
+    </div>
+
+    <h1 id="heroText"></h1>
+    <p class="lede" id="leadText"></p>
+
+    <!-- เมนูเลือกโมเดล 6 ตัว -->
+    <div class="gallery" id="gallery"></div>
+
+    <!-- กรอบแสดงโมเดล + ปุ่ม AR -->
+    <div class="stage">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <span class="badge" id="badge">GLB</span>
+
+      <div id="arFallback"></div>
+
+      <div id="loadingOverlay">
+        <div class="spinner-label">Loading model…</div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+      </div>
+
+      <model-viewer
+        id="viewer"
+        src="models/ufo.glb"
+        alt="โมเดล 3 มิติ"
+        ar
+        ar-modes="scene-viewer webxr quick-look"
+        camera-controls
+        auto-rotate
+        shadow-intensity="1"
+        exposure="1"
+        environment-image="neutral"
+        interaction-prompt="auto"
+      >
+        <button id="ar-button" slot="ar-button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9V5a2 2 0 0 1 2-2h4M21 9V5a2 2 0 0 1-2-2h-4M3 15v4a2 2 0 0 0 2 2h4M21 15v4a2 2 0 0 1-2 2h-4"/>
+          </svg>
+          <span id="arBtnLabel">ดูใน AR</span>
+        </button>
+      </model-viewer>
+    </div>
+
+    <!-- แถบปุ่มควบคุม -->
+    <div class="controls-row">
+      <button id="infoBtn">ℹ️ ข้อมูล</button>
+      <button id="soundBtn">🔈</button>
+      <button id="resetBtn">⟲ รีเซ็ต</button>
+      <button id="hideUiBtn">👁 ซ่อน UI</button>
+      <button id="fullscreenBtn">⛶ เต็มจอ</button>
+    </div>
+
+    <!-- แผงข้อมูลโมเดล (แตะโมเดลหรือกดปุ่มข้อมูลเพื่อเปิด) -->
+    <div id="infoPanel">
+      <h2 id="infoName"></h2>
+      <p id="infoDesc"></p>
+      <div class="info-row"><b>ขนาด</b><span id="infoSize"></span></div>
+      <div class="info-row"><b>ระยะห่าง</b><span id="infoDistance"></span></div>
+      <p id="infoFact"></p>
+    </div>
+
+    <div class="hint-row">
+      <div class="hint">
+        <div class="k">Android</div>
+        <div class="v">เปิดผ่าน Chrome แล้วใช้ Scene Viewer วางโมเดลบนพื้นจริงได้ทันที</div>
+      </div>
+      <div class="hint">
+        <div class="k">iPhone / iPad</div>
+        <div class="v">เปิดผ่าน Safari แล้วใช้ AR Quick Look โดยอัตโนมัติ</div>
+      </div>
+      <div class="hint">
+        <div class="k">คอมพิวเตอร์ / แท็บเล็ต</div>
+        <div class="v">หมุน-ซูมโมเดลในกรอบได้เต็มที่ ปุ่ม AR จะซ่อนเองถ้าอุปกรณ์ไม่รองรับกล้อง AR</div>
+      </div>
+    </div>
+
+    <footer>
+      Powered by Google &lt;model-viewer&gt; (WebXR / Scene Viewer / Quick Look) — ใช้งานได้บน Chrome, Edge, Safari, Samsung Internet<br/>
+      โมเดลทั้ง 6 ชิ้นเป็นไฟล์ .glb ขนาดเล็ก สร้างขึ้นเองแบบ low-poly อยู่ในโฟลเดอร์ <code>models/</code><br/>
+      หน้านี้เป็นไฟล์ static ล้วน (HTML/CSS/JS) จึงนำไปวางบน GitHub Pages, Netlify, Vercel หรือ Cloudflare Pages ได้ทันที โดยไม่ต้องมี backend
+    </footer>
+
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
